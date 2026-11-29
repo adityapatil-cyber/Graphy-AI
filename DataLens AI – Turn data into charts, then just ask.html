@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<!-- saved from url=(0029)https://graphyai.netlify.app/ -->
+<html lang="en" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=94b9a4cc-4635-4dd0-9db3-c744687ee6e5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DataLens AI – Turn data into charts, then just ask</title>
+<meta name="description" content="Paste or upload data, pick a chart, and refine it by chatting with a free AI assistant.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f7fc;--glow:#e3e8ff;--card:#fff;--fg:#0f172a;--muted:#64748b;--line:#e4e8f1;--grid:#e8ecf4;--ac:#6366f1;--ac2:#eef0ff;--acfg:#fff;--g:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#ec4899);--sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f1f;--glow:#1b1a45;--card:#141a30;--fg:#e8ebf7;--muted:#9aa6c5;--line:#262f4d;--grid:#222b47;--ac:#818cf8;--ac2:#1e2448;--sh:0 8px 28px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0f1f;--glow:#1b1a45;--card:#141a30;--fg:#e8ebf7;--muted:#9aa6c5;--line:#262f4d;--grid:#222b47;--ac:#818cf8;--ac2:#1e2448;--sh:0 8px 28px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--fg);background:radial-gradient(900px 420px at 85% -8%,var(--glow),transparent),var(--bg);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:auto;padding:16px 20px 4px}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;border-radius:12px;background:var(--g);display:grid;place-items:center;box-shadow:0 6px 16px rgba(99,102,241,.35)}
+h1{margin:0;font-size:21px;letter-spacing:-.3px}h2{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:8px}.brand p{margin:0;color:var(--muted);font-size:13px}
+.n{display:grid;place-items:center;width:22px;height:22px;border-radius:99px;background:var(--g);color:#fff;font-size:12px}
+.app{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:20px;padding:14px 20px 90px;max-width:1400px;margin:auto;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.sticky{position:sticky;top:16px}body.dz #dcard{outline:2px dashed var(--ac);outline-offset:3px}
+input,select,textarea{width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+input[type=checkbox]{width:auto}textarea{resize:vertical;margin:10px 0}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;width:auto;transition:.15s}
+.b:hover{border-color:var(--ac);transform:translateY(-1px)}.b.p{background:var(--g);color:#fff;border:0;box-shadow:0 6px 16px rgba(99,102,241,.3)}.b.s{padding:5px 10px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>select{flex:1;min-width:120px}
+.hint{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.f{display:grid;gap:6px;margin:12px 0;font-size:13px;color:var(--muted);font-weight:500}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tw{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th{position:sticky;top:0;background:var(--ac2);z-index:1}th>div{display:flex;align-items:center}
+td,th{border-bottom:1px solid var(--line);padding:0}td input,th input{border:0;background:transparent;border-radius:0;min-width:84px;padding:7px 9px}th input{font-weight:600}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 8px;font-size:16px}.x:hover{color:#ef4444}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tile{display:grid;gap:2px;justify-items:center;padding:9px 2px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);cursor:pointer;font:inherit;font-size:11.5px;transition:.15s}
+.tile i{font-style:normal;font-size:20px}.tile:hover{border-color:var(--ac);transform:translateY(-1px)}.tile.on{background:var(--ac2);border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}.pill.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sws{display:flex;gap:8px;flex-wrap:wrap}.sw{width:46px;height:28px;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0}.sw.on{border-color:var(--fg)}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--muted);font-weight:500}details .two{margin-top:6px}
+.chk{display:inline-flex;gap:6px;align-items:center;margin:6px 14px 0 0;color:var(--fg);font-weight:400}
+.cw{position:relative;height:470px}.cw p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);margin:0;padding:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--ac2);border-radius:12px;padding:9px 12px;min-width:0}.stat b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stat span{font-size:12px;color:var(--muted)}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:5;border:0;border-radius:99px;padding:13px 20px;background:var(--g);color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 10px 28px rgba(99,102,241,.45)}
+.dr{position:fixed;right:20px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:6;width:390px;height:min(620px,calc(100vh - 110px));display:none;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(15,23,42,.3);overflow:hidden}.dr.open{display:flex}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--g);color:#fff}.dh b{display:block}.dh small{opacity:.85;font-size:12px}.dh .x{color:#fff;font-size:20px}
+#chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:12px}
+.m{padding:9px 12px;border-radius:14px;max-width:90%;white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}.m.u{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}.m.a{background:var(--ac2);border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}.chips .b{font-size:12.5px;padding:4px 10px;border-radius:99px}
+.cin{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.set{padding:0 12px 10px;font-size:13px}.set .f{margin:8px 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw}#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#dc2626;color:#fff}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.chartcol{order:-1}.sticky{position:static}.cw{height:340px}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(4,1fr)}.dr{inset:0;width:auto;height:auto;border-radius:0}.top{padding:12px 14px 0}.app{padding:12px 14px 90px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1.2" fill="#fff"></rect><rect x="10" y="6" width="4" height="15" rx="1.2" fill="#fff"></rect><rect x="17" y="3" width="4" height="18" rx="1.2" fill="#fff"></rect></svg></span><div><h1>DataLens AI</h1><p>Turn any data into a chart. Then just ask.</p></div></div>
+ <button class="b" id="th" type="button" aria-label="Toggle dark mode">◐</button>
+</header>
+<main class="app">
+ <section class="col">
+  <div class="card" id="dcard">
+   <h2><span class="n">1</span>Add your data</h2>
+   <div class="row"><label class="b">⬆ Upload<input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden=""></label><button class="b" id="pbtn" type="button">📋 Paste</button><select id="smp" aria-label="Sample data"><option value="">Try a sample…</option><option value="Monthly sales">Monthly sales</option><option value="Student marks">Student marks</option><option value="Monthly expenses">Monthly expenses</option></select></div>
+   <div id="pbox" hidden=""><textarea id="paste" rows="4" placeholder="Paste from Excel, Sheets or CSV…"></textarea><button class="b p" id="use" type="button">Use this data</button></div>
+   <p class="hint">Drop a CSV or Excel file anywhere on the page. First row = column names. Tap any cell to edit.</p>
+   <div class="tw"><table id="tbl"><thead><tr><th><div><input><button class="x" type="button" title="Remove column">×</button></div></th><th></th></tr></thead><tbody><tr><td><input></td><td><button class="x" type="button" title="Remove row">×</button></td></tr><tr><td><input></td><td><button class="x" type="button" title="Remove row">×</button></td></tr><tr><td><input></td><td><button class="x" type="button" title="Remove row">×</button></td></tr></tbody></table></div>
+   <div class="row" style="margin-top:10px"><button class="b s" id="addR" type="button">+ Row</button><button class="b s" id="addC" type="button">+ Column</button><button class="b s" id="clr" type="button">Clear</button></div>
+  </div>
+  <div class="card"><h2><span class="n">2</span>Choose a chart</h2><div class="tiles" id="tiles"><button class="tile" type="button" data-k="bar"><i>📊</i><span>Bar</span></button><button class="tile" type="button" data-k="hbar"><i>☰</i><span>Horizontal</span></button><button class="tile" type="button" data-k="stacked"><i>▤</i><span>Stacked</span></button><button class="tile on" type="button" data-k="line"><i>📈</i><span>Line</span></button><button class="tile" type="button" data-k="area"><i>⛰️</i><span>Area</span></button><button class="tile" type="button" data-k="pie"><i>🥧</i><span>Pie</span></button><button class="tile" type="button" data-k="doughnut"><i>🍩</i><span>Doughnut</span></button><button class="tile" type="button" data-k="radar"><i>🕸️</i><span>Radar</span></button><button class="tile" type="button" data-k="polar"><i>🎯</i><span>Polar</span></button><button class="tile" type="button" data-k="scatter"><i>✨</i><span>Scatter</span></button></div></div>
+  <div class="card">
+   <h2><span class="n">3</span>Customize</h2>
+   <div class="f">Title<input id="title" placeholder="Give your chart a title"></div>
+   <div class="f">Categories<select id="lab"><option value="0">Value</option></select></div>
+   <div class="f">Values to plot<div class="pills" id="ser">No numeric columns found.</div></div>
+   <div class="f">Colours<div class="sws" id="sws"><button class="sw on" type="button" data-k="vivid" title="vivid" style="background: linear-gradient(90deg, rgb(99, 102, 241) 25%, rgb(245, 158, 11) 25%, rgb(245, 158, 11) 50%, rgb(16, 185, 129) 50%, rgb(16, 185, 129) 75%, rgb(239, 68, 68) 75%);"></button><button class="sw" type="button" data-k="ocean" title="ocean" style="background: linear-gradient(90deg, rgb(14, 165, 233) 25%, rgb(3, 105, 161) 25%, rgb(3, 105, 161) 50%, rgb(34, 211, 238) 50%, rgb(34, 211, 238) 75%, rgb(20, 184, 166) 75%);"></button><button class="sw" type="button" data-k="sunset" title="sunset" style="background: linear-gradient(90deg, rgb(249, 115, 22) 25%, rgb(239, 68, 68) 25%, rgb(239, 68, 68) 50%, rgb(245, 158, 11) 50%, rgb(245, 158, 11) 75%, rgb(236, 72, 153) 75%);"></button><button class="sw" type="button" data-k="forest" title="forest" style="background: linear-gradient(90deg, rgb(22, 163, 74) 25%, rgb(21, 128, 61) 25%, rgb(21, 128, 61) 50%, rgb(101, 163, 13) 50%, rgb(101, 163, 13) 75%, rgb(13, 148, 136) 75%);"></button><button class="sw" type="button" data-k="pastel" title="pastel" style="background: linear-gradient(90deg, rgb(165, 180, 252) 25%, rgb(252, 211, 77) 25%, rgb(252, 211, 77) 50%, rgb(134, 239, 172) 50%, rgb(134, 239, 172) 75%, rgb(252, 165, 165) 75%);"></button><button class="sw" type="button" data-k="mono" title="mono" style="background: linear-gradient(90deg, rgb(51, 65, 85) 25%, rgb(100, 116, 139) 25%, rgb(100, 116, 139) 50%, rgb(148, 163, 184) 50%, rgb(148, 163, 184) 75%, rgb(71, 85, 105) 75%);"></button></div></div>
+   <details open=""><summary>More options</summary>
+    <div class="two"><div class="f">Sort<select id="sort"><option value="none">Original order</option><option value="desc">High to low</option><option value="asc">Low to high</option></select></div><div class="f">Show top N<input id="top" type="number" min="0" placeholder="All"></div></div>
+    <label class="chk"><input type="checkbox" id="legend"> Legend</label><label class="chk"><input type="checkbox" id="grid"> Grid</label><label class="chk"><input type="checkbox" id="smooth"> Smooth lines</label>
+   </details>
+  </div>
+ </section>
+ <section class="col chartcol">
+  <div class="card sticky">
+   <div class="cw"><canvas id="cv" role="img" aria-label="Chart of your data" style="visibility: hidden; box-sizing: border-box;" width="300"></canvas><p id="empty">Add at least one numeric column to see your chart here.</p></div>
+   <div class="stats" id="stats"></div>
+   <div class="row"><button class="b" id="png" type="button">⬇ Save as image</button><button class="b" id="csv" type="button">⬇ Save data (CSV)</button></div>
+  </div>
+ </section>
+</main>
+<button class="fab" id="fab" type="button">✨ Ask AI</button>
+<aside class="dr" id="dr" aria-label="AI assistant">
+ <div class="dh"><div><b>AI assistant</b><small id="ais">Free online AI + built-in helper</small></div><button class="x" id="cls" type="button" aria-label="Close">×</button></div>
+ <div id="chat" aria-live="polite"><div class="m a">Hi! Tell me what to change (chart type, colours, sorting, titles, new rows) or ask what your numbers show.</div><div class="m u">hola</div><div class="m a">¡Hola! ¿En qué puedo ayudarte con el gráfico?</div></div>
+ <div class="chips" id="chips"><button class="b" type="button">Make it a pie chart</button><button class="b" type="button">Sort high to low</button><button class="b" type="button">Give me insights</button><button class="b" type="button">Create sample data: monthly website visitors</button></div>
+ <details class="set"><summary>⚙ AI settings</summary>
+  <div class="f">Endpoint (OpenAI-compatible)<input id="aurl"></div>
+  <div class="two"><div class="f">Model (optional)<input id="amod" placeholder="default"></div><div class="f">API key (optional)<input id="akey" type="password" autocomplete="off"></div></div>
+  <label class="chk"><input type="checkbox" id="aon"> Use online AI</label>
+ </details>
+ <div class="cin"><input id="cin" placeholder="Ask, or say what to change…" aria-label="Message"><button class="b p" id="send" type="button">Send</button></div>
+</aside>
+<div id="toast" role="status" class="">Cleared. Type values into the table or paste new data.</div>
+<script src="./DataLens AI – Turn data into charts, then just ask_files/chart.umd.min.js.download"></script>
+<script>
+const $=id=>document.getElementById(id);
+const TYPES={bar:'Bar',hbar:'Horizontal',stacked:'Stacked',line:'Line',area:'Area',pie:'Pie',doughnut:'Doughnut',radar:'Radar',polar:'Polar',scatter:'Scatter'};
+const ICON={bar:'📊',hbar:'☰',stacked:'▤',line:'📈',area:'⛰️',pie:'🥧',doughnut:'🍩',radar:'🕸️',polar:'🎯',scatter:'✨'};
+const CT={bar:'bar',hbar:'bar',stacked:'bar',line:'line',area:'line',pie:'pie',doughnut:'doughnut',radar:'radar',polar:'polarArea',scatter:'scatter'};
+const PAL={vivid:['#6366f1','#f59e0b','#10b981','#ef4444','#06b6d4','#8b5cf6','#ec4899','#84cc16'],ocean:['#0ea5e9','#0369a1','#22d3ee','#14b8a6','#6366f1','#38bdf8','#0f766e','#7dd3fc'],sunset:['#f97316','#ef4444','#f59e0b','#ec4899','#be123c','#fb923c','#fbbf24','#db2777'],forest:['#16a34a','#15803d','#65a30d','#0d9488','#a3e635','#166534','#4d7c0f','#34d399'],pastel:['#a5b4fc','#fcd34d','#86efac','#fca5a5','#67e8f9','#c4b5fd','#f9a8d4','#bef264'],mono:['#334155','#64748b','#94a3b8','#475569','#cbd5e1','#1e293b','#7c8da4','#e2e8f0']};
+const SAMPLES={'Monthly sales':['Month,Revenue,Costs\nJan,12000,8000\nFeb,15000,9200\nMar,14000,9000\nApr,18000,10500\nMay,21000,11800\nJun,19500,11000','line','Revenue vs costs'],'Student marks':['Subject,Term 1,Term 2,Term 3\nMaths,72,78,85\nPhysics,65,70,74\nChemistry,80,76,82\nEnglish,88,90,87\nHistory,70,68,75','bar','Marks by subject'],'Monthly expenses':['Category,Amount\nRent,12000\nFood,6500\nTransport,2200\nEducation,4000\nEntertainment,1800\nSavings,5000','pie','Where my money goes']};
+let S={headers:[],rows:[],label:0,series:[],type:'bar',title:'',palette:'vivid',sort:'none',top:0,legend:true,grid:true,smooth:false};
+let AI={url:'https://text.pollinations.ai/openai',model:'',key:'',on:true};
+let chart=null,busy=false,hist=[],tm;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const num=v=>{if(v==null)return NaN;const s=String(v).replace(/[,\s$€£₹%]/g,'');return s===''?NaN:Number(s)};
+const isNum=c=>{let n=0,t=0;S.rows.forEach(r=>{const v=r[c];if(v!==''&&v!=null){t++;if(!isNaN(num(v)))n++}});return t>0&&n/t>=.6};
+const fmt=n=>n==null||isNaN(n)?'–':Number.isInteger(n)?n.toLocaleString():n.toLocaleString(undefined,{maximumFractionDigits:2});
+const al=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+const save=()=>{try{localStorage.setItem('dl-state',JSON.stringify(S))}catch(e){}};
+const live=()=>{clearTimeout(tm);tm=setTimeout(()=>{draw();save()},200)};
+const msg=(t,bad)=>{const m=$('toast');m.textContent=t;m.className='show'+(bad?' bad':'');clearTimeout(msg.t);msg.t=setTimeout(()=>m.className='',3200)};
+function el(t,c){const e=document.createElement(t);if(c)e.className=c;return e}
+
+/* ---------- data ---------- */
+function parse(t){t=t.replace(/\r/g,'').trim();const l=t.split('\n')[0];
+ const d=[['\t',(l.match(/\t/g)||[]).length],[';',(l.match(/;/g)||[]).length],[',',(l.match(/,/g)||[]).length]].sort((a,b)=>b[1]-a[1])[0][0];
+ const out=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===d){r.push(c.trim());c=''}
+  else if(ch==='\n'){r.push(c.trim());out.push(r);r=[];c=''}else c+=ch}
+ r.push(c.trim());out.push(r);return out}
+function pickSeries(){S.series=S.headers.map((_,c)=>c!==S.label&&isNum(c)?c:-1).filter(c=>c>=0).slice(0,4)}
+function autoPick(){S.label=Math.max(0,S.headers.map((_,c)=>isNum(c)).findIndex(x=>!x));pickSeries()}
+function loadRows(rows){rows=rows.filter(r=>r.some(x=>String(x).trim()!==''));
+ if(rows.length<2){msg('Need a header row and at least one data row.',1);return}
+ const w=Math.max(...rows.map(r=>r.length));rows.forEach(r=>{while(r.length<w)r.push('')});
+ S.headers=rows[0].map((h,i)=>String(h).trim()||'Column '+(i+1));S.rows=rows.slice(1,2001).map(r=>r.map(String));
+ autoPick();S.sort='none';S.top=0;renderAll();msg('Loaded '+S.rows.length+' rows × '+w+' columns')}
+function loadX(cb){if(window.XLSX)return cb();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=cb;s.onerror=()=>msg('Could not load the Excel reader. Try CSV instead.',1);document.head.appendChild(s)}
+function readFile(f){if(!f)return;
+ if(/\.xlsx?$/i.test(f.name)){loadX(()=>{const fr=new FileReader();fr.onload=()=>{try{const wb=XLSX.read(fr.result,{type:'array'});loadRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}))}catch(e){msg('Could not read that Excel file.',1)}};fr.readAsArrayBuffer(f)});return}
+ const fr=new FileReader();fr.onload=()=>loadRows(parse(String(fr.result)));fr.readAsText(f)}
+function loadSample(n){const s=SAMPLES[n];loadRows(parse(s[0]));S.type=s[1];S.title=s[2];renderAll()}
+function delCol(c){if(S.headers.length<2)return;S.headers.splice(c,1);S.rows.forEach(r=>r.splice(c,1));
+ if(S.label===c)S.label=0;else if(S.label>c)S.label--;
+ S.series=S.series.filter(x=>x!==c).map(x=>x>c?x-1:x).filter(x=>x!==S.label);if(!S.series.length)pickSeries();renderAll()}
+function cellInput(v,fn){const i=el('input');i.value=v==null?'':v;i.oninput=()=>{fn(i.value);live()};i.onchange=()=>sync();return i}
+function renderTable(){const t=$('tbl');t.textContent='';
+ const hd=el('thead'),hr=el('tr');
+ S.headers.forEach((h,c)=>{const th=el('th'),d=el('div');d.appendChild(cellInput(h,v=>{S.headers[c]=v}));const x=el('button','x');x.type='button';x.title='Remove column';x.textContent='×';x.onclick=()=>delCol(c);d.appendChild(x);th.appendChild(d);hr.appendChild(th)});
+ hr.appendChild(el('th'));hd.appendChild(hr);t.appendChild(hd);
+ const tb=el('tbody');
+ S.rows.slice(0,300).forEach((r,ri)=>{const tr=el('tr');
+  S.headers.forEach((_,c)=>{const td=el('td');td.appendChild(cellInput(r[c],v=>{r[c]=v}));tr.appendChild(td)});
+  const td=el('td'),x=el('button','x');x.type='button';x.title='Remove row';x.textContent='×';x.onclick=()=>{S.rows.splice(ri,1);renderAll()};td.appendChild(x);tr.appendChild(td);tb.appendChild(tr)});
+ t.appendChild(tb)}
+
+/* ---------- controls ---------- */
+function sync(){
+ document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.k===S.type));
+ document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.k===S.palette));
+ $('title').value=S.title;$('sort').value=S.sort;$('top').value=S.top||'';
+ $('legend').checked=S.legend;$('grid').checked=S.grid;$('smooth').checked=S.smooth;
+ const L=$('lab');L.textContent='';S.headers.forEach((h,i)=>L.add(new Option(h||'Column '+(i+1),i)));L.value=S.label;
+ const box=$('ser');box.textContent='';
+ S.headers.forEach((h,c)=>{if(c===S.label||!isNum(c))return;const b=el('button','pill'+(S.series.includes(c)?' on':''));b.type='button';b.textContent=h||'Column '+(c+1);
+  b.onclick=()=>{S.series=S.series.includes(c)?S.series.filter(x=>x!==c):[...S.series,c];sync();draw();save()};box.appendChild(b)});
+ if(!box.children.length)box.textContent='No numeric columns found.'}
+function renderAll(){renderTable();sync();draw();save()}
+
+/* ---------- chart ---------- */
+function view(){let idx=S.rows.map((_,i)=>i);
+ const ser=S.series.filter(c=>c<S.headers.length&&c!==S.label&&isNum(c));
+ if(S.sort!=='none'&&ser.length){const c=ser[0];idx.sort((a,b)=>{const x=num(S.rows[a][c])||0,y=num(S.rows[b][c])||0;return S.sort==='asc'?x-y:y-x})}
+ if(S.top>0)idx=idx.slice(0,S.top);
+ return{labels:idx.map(i=>S.rows[i][S.label]||'Row '+(i+1)),ser,vals:ser.map(c=>idx.map(i=>{const v=num(S.rows[i][c]);return isNaN(v)?null:v}))}}
+function stats(V){const box=$('stats');box.textContent='';const v=V.vals[0]||[],lb=V.labels;
+ const ok=v.map((x,i)=>[x,i]).filter(p=>p[0]!=null);if(!ok.length)return;
+ const sum=ok.reduce((a,p)=>a+p[0],0),mx=ok.reduce((a,p)=>p[0]>a[0]?p:a),mn=ok.reduce((a,p)=>p[0]<a[0]?p:a);
+ [['Total',fmt(sum)],['Average',fmt(sum/ok.length)],['Highest',fmt(mx[0])+' · '+lb[mx[1]]],['Lowest',fmt(mn[0])+' · '+lb[mn[1]]]].forEach(s=>{const d=el('div','stat'),b=el('b'),sp=el('span');b.textContent=s[1];sp.textContent=s[0]+(V.ser.length?' · '+S.headers[V.ser[0]]:'');d.append(b,sp);box.appendChild(d)})}
+const bgPlugin={id:'bg',beforeDraw(c){const x=c.ctx;x.save();x.globalCompositeOperation='destination-over';x.fillStyle=css('--card');x.fillRect(0,0,c.width,c.height);x.restore()}};
+function draw(){
+ if(typeof Chart==='undefined'){$('empty').textContent='The chart library could not load. Check your connection and reload.';$('empty').hidden=false;return}
+ if(chart){chart.destroy();chart=null}
+ const V=view();stats(V);const empty=!V.ser.length||!S.rows.length;
+ $('empty').textContent='Add at least one numeric column to see your chart here.';$('empty').hidden=!empty;$('cv').style.visibility=empty?'hidden':'visible';if(empty)return;
+ const t=S.type,circ=t==='pie'||t==='doughnut'||t==='polar',bar=t==='bar'||t==='hbar'||t==='stacked';
+ const pal=PAL[S.palette]||PAL.vivid,col=i=>pal[i%pal.length],name=j=>S.headers[V.ser[j]]||'Series';
+ Chart.defaults.color=css('--muted');Chart.defaults.font.family='ui-sans-serif,system-ui,sans-serif';
+ let ds;
+ if(circ)ds=(t==='doughnut'?V.vals:[V.vals[0]]).map((d,j)=>({label:name(j),data:d,backgroundColor:V.labels.map((_,i)=>t==='polar'?al(col(i),.75):col(i)),borderColor:css('--card'),borderWidth:2}));
+ else if(t==='scatter'){const two=V.vals.length>1;ds=[{label:two?name(1)+' vs '+name(0):name(0),data:V.vals[0].map((x,i)=>({x:two?x:i+1,y:two?V.vals[1][i]:x})),backgroundColor:col(0),pointRadius:6}]}
+ else ds=V.vals.map((d,j)=>({label:name(j),data:d,backgroundColor:bar?col(j):al(col(j),t==='line'?1:.25),borderColor:col(j),pointBackgroundColor:col(j),borderWidth:2,fill:t==='area'||t==='radar',tension:S.smooth?.4:0,pointRadius:bar?0:3,borderRadius:bar?6:0}));
+ const gc=S.grid?css('--grid'):'transparent';
+ const o={responsive:true,maintainAspectRatio:false,animation:{duration:450},plugins:{legend:{display:S.legend,position:'bottom',labels:{usePointStyle:true}},title:{display:!!S.title,text:S.title,color:css('--fg'),font:{size:17,weight:'600'},padding:{bottom:14}}}};
+ if(!circ&&t!=='radar'){const ax=x=>({grid:{color:gc},stacked:t==='stacked',beginAtZero:t!=='scatter',title:{display:!!x,text:x||''}});o.scales={x:ax(t==='scatter'&&name(0)),y:ax(t==='scatter'&&V.vals[1]&&name(1))};if(t==='hbar')o.indexAxis='y'}
+ if(t==='radar'||t==='polar')o.scales={r:{grid:{color:gc},angleLines:{color:gc},ticks:{backdropColor:'transparent'}}};
+ chart=new Chart($('cv'),{type:CT[t],data:{labels:V.labels,datasets:ds},options:o,plugins:[bgPlugin]})}
+
+/* ---------- assistant ---------- */
+function addMsg(role,text){const d=el('div','m '+role);d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=1e9;return d}
+function reply(t){addMsg('a',t);hist.push(['Assistant',t])}
+function localParse(t){const s=t.toLowerCase(),a={},on=!/\b(hide|remove|off|disable|without|no)\b/.test(s);
+ if(/unstack/.test(s))a.type='bar';else if(/doughnut|donut/.test(s))a.type='doughnut';else if(/\bpie\b/.test(s))a.type='pie';else if(/horizontal/.test(s))a.type='hbar';else if(/stack/.test(s))a.type='stacked';else if(/radar|spider/.test(s))a.type='radar';else if(/polar/.test(s))a.type='polar';else if(/scatter/.test(s))a.type='scatter';else if(/\barea\b/.test(s))a.type='area';else if(/\bline\b/.test(s))a.type='line';else if(/\b(bar|column)s?\b/.test(s))a.type='bar';
+ const m=t.match(/(?:title|call it|name it|rename (?:it|the chart) to)\s*(?:to|as|is|:)?\s*["“]?([^"”]+?)["”]?\s*$/i);if(m)a.title=m[1];else if(/(remove|hide|clear|delete) .*title/.test(s))a.title='';
+ for(const k in PAL)if(new RegExp('\\b'+k+'\\b').test(s))a.palette=k;if(/gr[ae]y|slate/.test(s))a.palette='mono';if(/colou?rful|bright/.test(s))a.palette='vivid';
+ if(/\b(sort|order|rank|descending|ascending|highest first|lowest first)/.test(s)){if(/unsort|no sort|original|default|reset/.test(s))a.sort='none';else if(/desc|high(est)? (to|first)|largest|biggest/.test(s))a.sort='desc';else if(/asc|low(est)? (to|first)|smallest|low to high/.test(s))a.sort='asc';else a.sort='desc'}
+ const tn=s.match(/\b(?:top|first|limit(?: to)?)\s*(\d+)/);if(tn){a.top=+tn[1];if(/\btop\b/.test(s)&&!a.sort)a.sort='desc'}
+ if(/legend/.test(s))a.legend=on;if(/grid/.test(s))a.grid=on;if(/smooth|curv/.test(s))a.smooth=on;if(/straight|sharp/.test(s))a.smooth=false;
+ return Object.keys(a).length?a:null}
+function apply(a){const out=[],ix=n=>S.headers.findIndex(h=>h.toLowerCase()===String(n).toLowerCase());
+ if(a.data&&Array.isArray(a.data.headers)&&Array.isArray(a.data.rows)&&a.data.headers.length){S.headers=a.data.headers.map(String);S.rows=a.data.rows.slice(0,500).map(r=>S.headers.map((_,i)=>r[i]==null?'':String(r[i])));autoPick();S.sort='none';S.top=0;out.push('loaded new data')}
+ if(Array.isArray(a.addRows)&&a.addRows.length){a.addRows.slice(0,100).forEach(r=>Array.isArray(r)&&S.rows.push(S.headers.map((_,i)=>r[i]==null?'':String(r[i]))));out.push('added '+a.addRows.length+' row(s)')}
+ if(a.label!=null&&ix(a.label)>=0){S.label=ix(a.label);S.series=S.series.filter(c=>c!==S.label);if(!S.series.length)pickSeries();out.push('categories: '+S.headers[S.label])}
+ if(Array.isArray(a.series)){const ids=a.series.map(ix).filter(i=>i>=0&&i!==S.label);if(ids.length){S.series=ids;out.push('plotting '+ids.map(i=>S.headers[i]).join(', '))}}
+ if(TYPES[a.type]){S.type=a.type;out.push(TYPES[a.type].toLowerCase()+' chart')}
+ if(typeof a.title==='string'){S.title=a.title.slice(0,120);out.push(a.title?'title set':'title removed')}
+ if(PAL[a.palette]){S.palette=a.palette;out.push(a.palette+' colours')}
+ if(['none','asc','desc'].includes(a.sort)){S.sort=a.sort;out.push('sort: '+a.sort)}
+ if(a.top!=null&&!isNaN(+a.top)){S.top=Math.max(0,Math.min(500,Math.floor(+a.top)));out.push(S.top?'top '+S.top:'all rows')}
+ ['legend','grid','smooth'].forEach(k=>{if(typeof a[k]==='boolean'){S[k]=a[k];out.push(k+(a[k]?' on':' off'))}});
+ if(out.length)renderAll();return out}
+const INS=/insight|summar|analy[sz]e|stands? out|overview|trend|explain|describe|tell me about/;
+function stat(s,full){const V=view();if(!V.ser.length)return null;const n=S.headers[V.ser[0]],lb=V.labels,ok=V.vals[0].map((x,i)=>[x,i]).filter(p=>p[0]!=null);if(!ok.length)return null;
+ const sum=ok.reduce((a,p)=>a+p[0],0),avg=sum/ok.length,mx=ok.reduce((a,p)=>p[0]>a[0]?p:a),mn=ok.reduce((a,p)=>p[0]<a[0]?p:a);
+ const H='Highest '+n+': '+lb[mx[1]]+' ('+fmt(mx[0])+').',L='Lowest '+n+': '+lb[mn[1]]+' ('+fmt(mn[0])+').';
+ if(full){const f=ok[0],l=ok[ok.length-1];let o=n+' across '+ok.length+' items: total '+fmt(sum)+', average '+fmt(avg)+'.\n'+H+'\n'+L;
+  if(sum>0)o+='\n'+lb[mx[1]]+' makes up '+Math.round(mx[0]/sum*100)+'% of the total.';
+  if(S.sort==='none'&&ok.length>2&&f[0]!==0)o+='\nFrom '+lb[f[1]]+' to '+lb[l[1]]+' it '+(l[0]>=f[0]?'rose ':'fell ')+Math.abs(Math.round((l[0]-f[0])/Math.abs(f[0])*100))+'%.';return o}
+ if(/\b(highest|max|maximum|biggest|largest|best)\b/.test(s))return H;if(/\b(lowest|min|minimum|smallest|least|worst)\b/.test(s))return L;
+ if(/\b(average|avg)\b/.test(s))return 'Average '+n+': '+fmt(avg)+'.';if(/\b(total|sum)\b/.test(s))return 'Total '+n+': '+fmt(sum)+'.';if(/\b(how many|count)\b/.test(s))return S.rows.length+' rows.';return null}
+const HELP='Try commands like “make it a pie chart”, “sort high to low”, “top 5”, “title Monthly sales”, “ocean colours”, “hide legend”, or ask “what’s the highest?” or “give me insights”.';
+const SYS='You are the assistant inside DataLens AI, a chart-building web app for students and professionals. Help with the user’s data: insights, explanations, chart changes, adding rows, or generating example data. Reply with ONLY one JSON object and no markdown: {"reply":"short plain-text answer","actions":{optional}}. Allowed action keys: type (bar|hbar|stacked|line|area|pie|doughnut|radar|polar|scatter), title, palette (vivid|ocean|sunset|forest|pastel|mono), sort (none|asc|desc), top (number, 0 = all), legend, grid, smooth (booleans), label (a column name), series (array of column names), addRows (array of arrays in column order), data ({"headers":[],"rows":[[]]} replaces all data; use only when asked to create or replace data; max 50 rows). Only state facts supported by the data. If something is outside these actions, say so briefly and offer the closest option.';
+function ctx(){const H=S.headers;return 'Columns: '+H.join(' | ')+'\nRows ('+S.rows.length+', first 60 shown):\n'+S.rows.slice(0,60).map(r=>r.join(' | ')).join('\n')+'\nCurrent chart: '+JSON.stringify({type:S.type,title:S.title,label:H[S.label],series:S.series.map(c=>H[c]),palette:S.palette,sort:S.sort,top:S.top,legend:S.legend,grid:S.grid,smooth:S.smooth})}
+async function askAI(text){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+ try{const h={'Content-Type':'application/json'};if(AI.key)h.Authorization='Bearer '+AI.key;
+  const b={messages:[{role:'system',content:SYS},{role:'user',content:ctx()+'\n\nConversation so far:\n'+hist.slice(-6).map(x=>x[0]+': '+x[1]).join('\n')+'\nUser: '+text}],temperature:.3};if(AI.model)b.model=AI.model;
+  const r=await fetch(AI.url,{method:'POST',headers:h,body:JSON.stringify(b),signal:c.signal});
+  if(!r.ok)throw new Error(r.status);const j=await r.json();return String(j.choices[0].message.content||'')}
+ finally{clearTimeout(t)}}
+async function send(text){text=text.trim();if(!text||busy)return;$('cin').value='';addMsg('u',text);hist.push(['User',text]);
+ const s=text.toLowerCase(),loc=localParse(text);
+ if(loc){const d=apply(loc);if(d.length){reply('Done: '+d.join(', ')+'.');return}}
+ const full=INS.test(s);if(!full){const q=stat(s,false);if(q){reply(q);return}}
+ const fb=()=>reply((full?stat(s,true):null)||HELP);
+ if(!AI.on){fb();return}
+ busy=true;const th=addMsg('a','Thinking…');
+ try{const txt=await askAI(text);th.remove();
+  let o=null;try{const m=txt.replace(/```json|```/g,'').match(/\{[\s\S]*\}/);o=m&&JSON.parse(m[0])}catch(e){}
+  if(o){const d=apply(o.actions||{});reply(String(o.reply||(d.length?'Done: '+d.join(', ')+'.':'Okay.')))}else reply(txt.trim()||HELP)}
+ catch(e){th.remove();const lim=e&&e.message==='429';addMsg('a',(lim?'The free AI is busy right now, so I used my built-in helper.':'I couldn’t reach the online AI, so I used my built-in helper.')+'\n\n'+((full?stat(s,true):null)||HELP))}
+ finally{busy=false}}
+
+/* ---------- export + wiring ---------- */
+function dlBlob(n,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('png').onclick=()=>{if(chart)$('cv').toBlob(b=>dlBlob('chart.png',b))};
+$('csv').onclick=()=>{const q=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;dlBlob('data.csv',new Blob([[S.headers,...S.rows].map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}))};
+const root=document.documentElement;
+$('th').onclick=()=>{const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('dl-theme',n)}catch(e){}draw()};
+Object.keys(TYPES).forEach(k=>{const b=el('button','tile'),i=el('i'),l=el('span');b.type='button';b.dataset.k=k;i.textContent=ICON[k];l.textContent=TYPES[k];b.append(i,l);b.onclick=()=>{S.type=k;sync();draw();save()};$('tiles').appendChild(b)});
+Object.keys(PAL).forEach(k=>{const b=el('button','sw'),p=PAL[k];b.type='button';b.dataset.k=k;b.title=k;b.style.background='linear-gradient(90deg,'+p[0]+' 25%,'+p[1]+' 25% 50%,'+p[2]+' 50% 75%,'+p[3]+' 75%)';b.onclick=()=>{S.palette=k;sync();draw();save()};$('sws').appendChild(b)});
+Object.keys(SAMPLES).forEach(k=>$('smp').add(new Option(k,k)));
+$('smp').onchange=e=>{if(e.target.value)loadSample(e.target.value);e.target.value=''};
+$('file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''};
+$('pbtn').onclick=()=>{$('pbox').hidden=!$('pbox').hidden;if(!$('pbox').hidden)$('paste').focus()};
+$('use').onclick=()=>{const t=$('paste').value.trim();if(!t){msg('Paste some data first.',1);return}loadRows(parse(t));$('pbox').hidden=true;$('paste').value=''};
+$('addR').onclick=()=>{S.rows.push(S.headers.map(()=>''));renderAll()};
+$('addC').onclick=()=>{S.headers.push('Column '+(S.headers.length+1));S.rows.forEach(r=>r.push(''));renderAll()};
+$('clr').onclick=()=>{S.headers=['Category','Value'];S.rows=[['',''],['',''],['','']];S.label=0;S.series=[1];S.sort='none';S.top=0;renderAll();msg('Cleared. Type values into the table or paste new data.')};
+$('title').oninput=e=>{S.title=e.target.value;live()};
+$('lab').onchange=e=>{S.label=+e.target.value;S.series=S.series.filter(c=>c!==S.label);if(!S.series.length)pickSeries();sync();draw();save()};
+$('sort').onchange=e=>{S.sort=e.target.value;draw();save()};
+$('top').oninput=e=>{S.top=Math.max(0,parseInt(e.target.value)||0);live()};
+['legend','grid','smooth'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.checked;draw();save()});
+let dz=0;addEventListener('dragenter',e=>{e.preventDefault();dz++;document.body.classList.add('dz')});addEventListener('dragover',e=>e.preventDefault());
+addEventListener('dragleave',()=>{if(--dz<=0){dz=0;document.body.classList.remove('dz')}});
+addEventListener('drop',e=>{e.preventDefault();dz=0;document.body.classList.remove('dz');readFile(e.dataTransfer.files[0])});
+$('fab').onclick=()=>{$('dr').classList.toggle('open');if($('dr').classList.contains('open'))$('cin').focus()};
+$('cls').onclick=()=>$('dr').classList.remove('open');
+$('send').onclick=()=>send($('cin').value);
+$('cin').onkeydown=e=>{if(e.key==='Enter')send(e.target.value)};
+['Make it a pie chart','Sort high to low','Give me insights','Create sample data: monthly website visitors'].forEach(t=>{const b=el('button','b');b.type='button';b.textContent=t;b.onclick=()=>send(t);$('chips').appendChild(b)});
+function aiUi(){$('aurl').value=AI.url;$('amod').value=AI.model;$('akey').value=AI.key;$('aon').checked=AI.on;$('ais').textContent=AI.on?'Free online AI + built-in helper':'Built-in helper only'}
+try{Object.assign(AI,JSON.parse(localStorage.getItem('dl-ai')||'{}'))}catch(e){}
+[['aurl','url'],['amod','model'],['akey','key']].forEach(p=>$(p[0]).oninput=e=>{AI[p[1]]=e.target.value.trim();try{localStorage.setItem('dl-ai',JSON.stringify(AI))}catch(x){}});
+$('aon').onchange=e=>{AI.on=e.target.checked;try{localStorage.setItem('dl-ai',JSON.stringify(AI))}catch(x){}aiUi()};
+aiUi();
+try{const t=localStorage.getItem('dl-theme');if(t)root.dataset.theme=t}catch(e){}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('dl-state')||'null')}catch(e){}
+if(saved&&Array.isArray(saved.headers)&&saved.headers.length&&Array.isArray(saved.rows)&&saved.rows.every(Array.isArray)){S=Object.assign(S,saved);renderAll()}else loadSample('Monthly sales');
+addMsg('a','Hi! Tell me what to change (chart type, colours, sorting, titles, new rows) or ask what your numbers show.');
+</script>
+
+
+</body></html>
